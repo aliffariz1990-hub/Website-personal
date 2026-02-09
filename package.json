@@ -1,0 +1,20 @@
+{
+  "name": "kawung-mandiri-agriculture",
+  "version": "1.0.0",
+  "description": "Modern agriculture website with product management and blog",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["agriculture", "farming", "products", "blog"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "sqlite3": "^5.1.6",
+    "multer": "^1.4.5-lts.1",
+    "express-session": "^1.17.3",
+    "body-parser": "^1.20.2"
+  }
+}
