@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Kawung Mandiri</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/admin/css/admin.css">
+</head>
+
+<body>
+    <!-- Admin Navbar -->
+    <nav class="admin-navbar">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h2 style="margin: 0; color: white;">🌾 Admin Dashboard</h2>
+                <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="admin-container">
+        <!-- Tabs -->
+        <div class="admin-tabs">
+            <button class="tab-btn active" data-tab="products">📦 Produk</button>
+            <button class="tab-btn" data-tab="articles">📝 Artikel</button>
+            <button class="tab-btn" data-tab="contacts">✉️ Pesan</button>
+        </div>
+
+        <!-- Products Tab -->
+        <div id="productsTab" class="tab-content active">
+            <div class="admin-header">
+                <h2>Manajemen Produk</h2>
+                <button id="addProductBtn" class="btn btn-success">+ Tambah Produk</button>
+            </div>
+
+            <div class="table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Gambar</th>
+                            <th>Nama</th>
+                            <th>Harga</th>
+                            <th>Stok</th>
+                            <th>Deskripsi</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsTableBody">
+                        <tr>
+                            <td colspan="6" class="text-center">Memuat...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Articles Tab -->
+        <div id="articlesTab" class="tab-content">
+            <div class="admin-header">
+                <h2>Manajemen Artikel</h2>
+                <button id="addArticleBtn" class="btn btn-success">+ Tambah Artikel</button>
+            </div>
+
+            <div class="table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Judul</th>
+                            <th>Penulis</th>
+                            <th>Tanggal</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="articlesTableBody">
+                        <tr>
+                            <td colspan="4" class="text-center">Memuat...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Contacts Tab -->
+        <div id="contactsTab" class="tab-content">
+            <div class="admin-header">
+                <h2>Pesan dari Pengunjung</h2>
+            </div>
+
+            <div class="table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Nama</th>
+                            <th>Email</th>
+                            <th>Telepon</th>
+                            <th>Pesan</th>
+                            <th>Tanggal</th>
+                        </tr>
+                    </thead>
+                    <tbody id="contactsTableBody">
+                        <tr>
+                            <td colspan="5" class="text-center">Memuat...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="productModalTitle">Tambah Produk</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="productForm" enctype="multipart/form-data">
+                <input type="hidden" name="productId" id="productId">
+
+                <div class="form-group">
+                    <label class="form-label">Nama Produk *</label>
+                    <input type="text" name="name" id="productName" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Harga (Rp/kg) *</label>
+                    <input type="number" name="price" id="productPrice" class="form-control" required min="0">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Stok (kg) *</label>
+                    <input type="number" name="stock" id="productStock" class="form-control" required min="0">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Deskripsi</label>
+                    <textarea name="description" id="productDescription" class="form-control" rows="3"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Gambar Produk</label>
+                    <input type="file" name="image" id="productImage" class="form-control" accept="image/*">
+                    <small style="color: var(--gray);">Format: JPG, PNG, GIF, WebP. Maksimal 5MB</small>
+                    <div id="imagePreview" style="margin-top: 1rem;"></div>
+                </div>
+
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="btn btn-success" style="flex: 1;">Simpan</button>
+                    <button type="button" class="btn btn-secondary modal-close" style="flex: 1;">Batal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Article Modal -->
+    <div id="articleModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="articleModalTitle">Tambah Artikel</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="articleForm" enctype="multipart/form-data">
+                <input type="hidden" name="articleId" id="articleId">
+
+                <div class="form-group">
+                    <label class="form-label">Judul Artikel *</label>
+                    <input type="text" name="title" id="articleTitle" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Ringkasan</label>
+                    <textarea name="excerpt" id="articleExcerpt" class="form-control" rows="2"
+                        placeholder="Ringkasan singkat artikel"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Konten *</label>
+                    <textarea name="content" id="articleContent" class="form-control" rows="8" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Gambar Header</label>
+                    <input type="file" name="image" id="articleImage" class="form-control" accept="image/*">
+                    <small style="color: var(--gray);">Format: JPG, PNG, GIF, WebP. Maksimal 5MB</small>
+                </div>
+
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="btn btn-success" style="flex: 1;">Simpan</button>
+                    <button type="button" class="btn btn-secondary modal-close" style="flex: 1;">Batal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/admin/js/admin.js"></script>
+</body>
+
+</html>
